@@ -52,7 +52,7 @@ def _page():
             "<p>Hanif Aimaq Transit, Forwarding and Trading Company is an officially registered company based at Hairatan Port, Balkh (Mazar-i-Sharif). Under the direct leadership of its founders — Mohammad Hanif Aimaq (President) and Bismullah Aimaq (Vice-President) — the company makes moving goods between Afghanistan and Central Asia, Russia and China simpler, faster and more reliable. Our goal is straightforward: let traders, importers and exporters reach their target markets without getting lost in customs and transport complexity.</p>",
         ),
         about_button_text=("بیشتر بدانید", "Learn More"),
-        about_overlay_text=("کابل، افغانستان", "Kabul, Afghanistan"),
+        about_overlay_text=("شهرک بندری حیرتان، مرکز بلخ – مزارشریف، افغانستان", "Hairatan Port Town, Balkh Center – Mazar-i-Sharif, Afghanistan"),
         services_label=("خدمات", "Services"),
         services_title=("خدمات ما", "What We Do"),
         services_intro=(
@@ -178,7 +178,7 @@ def _page():
         _bi(title=("مواد غذایی", "Food Products")),
         _bi(title=("منسوجات", "Textiles")),
         _bi(title=("وسایل برقی", "Electronics")),
-        _bi(title=("مواد نفتی", "Fuel & Petroleum")),
+        
     ])
     for product in page.product_categories.all():
         product.image = None
