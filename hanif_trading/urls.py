@@ -37,8 +37,8 @@ def _page():
         hero_title_line1=("حنیف ایماق", "Hanif Aimaq"),
         hero_title_line2=("تجارت و ترانزیت افغانستان", "Afghanistan Trade & Transit"),
         hero_tagline=(
-            "پل مطمئن میان افغانستان و بازارهای منطقه",
-            "Your trusted bridge between Afghanistan and regional markets",
+            "حنیف ایماق خدمات ترانزیت، ترخیص گمرکی، حمل‌ونقل و تجارت واردات و صادرات را به‌صورت یکپارچه ارائه می‌دهد؛ با تکیه بر موقعیت راهبردی بندر حیرتان، دروازه اصلی افغانستان به آسیای میانه.",
+            "Hanif Aimaq delivers transit, customs clearance, transportation and import-export trade as one coordinated service — built on Hairatan's position as Afghanistan's main gateway to Central Asia.",
         ),
         hero_description=(
             "حمل‌ونقل، ترانزیت و تجارت بین افغانستان، آسیای میانه، چین، ایران و روسیه، سریع، امن و شفاف.",
@@ -48,8 +48,8 @@ def _page():
         about_label=("درباره ما", "About Us"),
         about_title=("شرکت تجارتی حنیف ایماق", "Hanif Aimaq Trading Company"),
         about_body=(
-            "<p>شرکت تجارتی حنیف ایماق در بخش تجارت، ترانزیت و حمل‌ونقل بین‌المللی فعالیت می‌کند و کالاهای تجارتی را میان افغانستان و کشورهای منطقه انتقال می‌دهد.</p>",
-            "<p>Hanif Aimaq Trading Company works in international trade, transit and transport, moving commercial goods between Afghanistan and the countries of the region.</p>",
+            "<p>شرکت ترانزیتی، بارچالانی و تجارتی حنیف ایماق یک شرکت رسمی و ثبت‌شده است که در بندر حیرتان، مرکز بلخ (مزارشریف) فعالیت می‌کند. این شرکت زیر نظر مستقیم رهبری خود — محمد حنیف ایماق (رئیس) و بسم الله ایماق (معاون رئیس) — کار حرکت کالا میان افغانستان و کشورهای آسیای میانه، روسیه و چین را ساده، سریع و قابل‌اعتماد می‌سازد. هدف ما این است که تاجران، واردکنندگان و صادرکنندگان بدون دردسر پیچیدگی‌های گمرکی و حمل‌ونقل، به بازارهای هدف خود دسترسی داشته باشند..</p>",
+            "<p>Hanif Aimaq Transit, Forwarding and Trading Company is an officially registered company based at Hairatan Port, Balkh (Mazar-i-Sharif). Under the direct leadership of its founders — Mohammad Hanif Aimaq (President) and Bismullah Aimaq (Vice-President) — the company makes moving goods between Afghanistan and Central Asia, Russia and China simpler, faster and more reliable. Our goal is straightforward: let traders, importers and exporters reach their target markets without getting lost in customs and transport complexity.</p>",
         ),
         about_button_text=("بیشتر بدانید", "Learn More"),
         about_overlay_text=("کابل، افغانستان", "Kabul, Afghanistan"),
@@ -133,19 +133,22 @@ def _page():
         service.link_page = None
 
     page.route_stops = _rel([
-        _bi(country_name=("چین", "China")),
-        _bi(country_name=("قرغزستان", "Kyrgyzstan")),
-        _bi(country_name=("تاجکستان", "Tajikistan")),
-        _bi(country_name=("ازبکستان", "Uzbekistan")),
         _bi(country_name=("افغانستان", "Afghanistan")),
+        _bi(country_name=("تاجکستان", "Tajikistan")),
+        _bi(country_name=("قرغزستان", "Kyrgyzstan")),
+        _bi(country_name=("قزاقستان", "Kazakhstan")),
+        _bi(country_name=("روسیه", "Russia")),
+        _bi(country_name=("ازبکستان", "Uzbekistan")),
+        _bi(country_name=("چین", "China")),
     ])
     for stop in page.route_stops.all():
         stop.flag_image = None
 
     page.route_notes = _rel([
-        _bi(text=("مسیر چین – قرغزستان – تاجکستان – افغانستان", "China – Kyrgyzstan – Tajikistan – Afghanistan route")),
-        _bi(text=("مسیر روسیه – قزاقستان – ازبکستان – افغانستان", "Russia – Kazakhstan – Uzbekistan – Afghanistan route")),
-        _bi(text=("مسیر ایران – افغانستان از طریق اسلام‌قلعه", "Iran – Afghanistan route via Islam Qala")),
+        _bi(text=(
+            "افغانستان – تاجکستان – قرغزستان – قزاقستان – روسیه – ازبکستان – چین",
+            "Afghanistan – Tajikistan – Kyrgyzstan – Kazakhstan – Russia – Uzbekistan – China",
+        )),
     ])
 
     page.why_choose_items = _rel([
