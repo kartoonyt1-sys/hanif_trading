@@ -9,15 +9,18 @@ from wagtail.documents import urls as wagtaildocs_urls
 from wagtail import urls as wagtail_urls
 
 urlpatterns = [
-    # Homepage: static Django page, no Wagtail, no database.
-    # Exact "" match only, so home.urls paths below still work.
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    # Homepage: your existing home_page.html, served directly
+    # by Django without Wagtail and without the database.
+    path("", TemplateView.as_view(template_name="home/home_page.html"), name="home"),
 
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
 
     # app-level urls: language switch + contact form POST handling.
+    # MUST come before the Wagtail catch-all below, otherwise Wagtail's
+    # page-serving pattern intercepts these paths first (its regex matches
+    # any "word/word/..." path, including "i18n/set-language/").
     path("", include("home.urls")),
 ]
 
@@ -45,7 +48,8 @@ if settings.DEBUG:
         path("500/", default_views.server_error),
     ]
 
-# Wagtail catch-all stays last for any old Wagtail pages.
+# Wagtail's page-serving mechanism must come last - it tries to match
+# every remaining URL against the page tree.
 urlpatterns += [
     path("", include(wagtail_urls)),
 ]
